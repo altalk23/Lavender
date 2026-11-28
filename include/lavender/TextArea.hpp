@@ -36,7 +36,7 @@ namespace ui {
                 auto const [minSize, maxSize] = utils::getConstraints(in);
                 auto node = geode::cast::typeinfo_cast<geode::SimpleTextArea*>(in);
                 if (!node) return;
-                
+
                 node->setWidth(maxSize.width);
                 node->setWidth(maxSize.width);
 
@@ -120,7 +120,7 @@ namespace ui {
 
             node->setLayout(impl::TextAreaLayout::create());
 
-            node->setColor(this->color);
+            node->setColor(cocos2d::ccColor4B(this->color));
             switch (this->alignment) {
                 case TextAlignment::Left:
                     node->setAlignment(cocos2d::CCTextAlignment::kCCTextAlignmentLeft);

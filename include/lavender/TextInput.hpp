@@ -23,7 +23,7 @@ namespace ui {
                 auto node = geode::cast::typeinfo_cast<geode::TextInput*>(in);
                 if (!node) return;
 
-                node->setWidth(maxSize.width);
+                node->setContentWidth(maxSize.width);
 
                 if (minSize.height > node->getContentHeight()) {
                     node->setContentHeight(minSize.height);
@@ -50,15 +50,14 @@ namespace ui {
 
         std::optional<size_t> maxCharCount;
         bool password = false;
-        TextInputDelegate* delegate = nullptr;
 
         std::function<void(std::string const&)> callback;
 
         bool enabled = true;
         bool hideBackground = false;
 
-        std::optional<cocos2d::ccColor3B> textColor;
-        std::optional<cocos2d::ccColor3B> placeholderColor;
+        std::optional<cocos2d::ccColor4B> textColor;
+        std::optional<cocos2d::ccColor4B> placeholderColor;
         std::optional<cocos2d::ccColor4B> backgroundColor;
 
         bool autoFocus = false;
@@ -80,10 +79,10 @@ namespace ui {
 
             switch (this->alignment) {
                 case TextAlignment::Center:
-                    node->setTextAlign(geode::TextInputAlign::Center);
+                    node->setAlignment(geode::Label::Alignment::Center);
                     break;
                 case TextAlignment::Left:
-                    node->setTextAlign(geode::TextInputAlign::Left);
+                    node->setAlignment(geode::Label::Alignment::Left);
                     break;
                 default:
                     break;
@@ -102,10 +101,6 @@ namespace ui {
 
             node->setPasswordMode(this->password);
 
-            if (this->delegate) {
-                node->setDelegate(this->delegate);
-            }
-
             if (this->callback) {
                 node->setCallback(this->callback);
             }
@@ -117,13 +112,11 @@ namespace ui {
             }
 
             if (this->textColor.has_value()) {
-                node->getInputNode()->m_textColor = this->textColor.value();
-                node->getInputNode()->refreshLabel();
+                node->setTextColor(this->textColor.value());
             }
 
             if (this->placeholderColor.has_value()) {
-                node->getInputNode()->m_placeholderColor = this->placeholderColor.value();
-                node->getInputNode()->refreshLabel();
+                node->setPlaceholderColor(this->placeholderColor.value());
             }
 
             if (this->backgroundColor.has_value()) {

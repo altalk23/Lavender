@@ -102,7 +102,7 @@ namespace ui {
                     return true;
                 },
                 .init = [](auto* self) {
-                    cocos2d::CCTouchDispatcher::get()->registerForcePrio(self, 2);
+                    cocos2d::CCTouchDispatcher::get()->registerForcePrio(self, 2, 0);
                 },
                 .destruct = [](auto* self) {
                     cocos2d::CCTouchDispatcher::get()->unregisterForcePrio(self);
@@ -120,7 +120,7 @@ namespace ui {
             auto node = gen->construct();
             rootController.set(node);
             utils::applyController(this, node);
-            
+
             node->runAction(cocos2d::CCFadeTo::create(0.14f, 105));
 
             outerStack->setScale(tscale);
@@ -128,7 +128,7 @@ namespace ui {
 
             auto winSize = cocos2d::CCDirector::sharedDirector()->getWinSize();
             node->setUserObject("constrain"_spr, impl::ConstrainedObject::create(ccp(0, 0), winSize));
-            
+
             auto highestZ = cocos2d::CCScene::get()->getHighestChildZ();
             node->setZOrder(highestZ + 1);
             cocos2d::CCScene::get()->addChild(node);
