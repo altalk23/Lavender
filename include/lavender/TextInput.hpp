@@ -20,13 +20,22 @@ namespace ui {
 
             void apply(cocos2d::CCNode* in) override {
                 auto const [minSize, maxSize] = utils::getConstraints(in);
-                auto node = geode::cast::typeinfo_cast<geode::TextInput*>(in);
-                if (!node) return;
 
-                node->setContentWidth(maxSize.width);
+                if (auto child = utils::getChild(in)) {
+                    child->setContentWidth(maxSize.width);
 
-                if (minSize.height > node->getContentHeight()) {
-                    node->setContentHeight(minSize.height);
+                    if (minSize.height > child->getContentHeight()) {
+                        child->setContentHeight(minSize.height);
+                    }
+
+                    in->setContentSize(child->getContentSize());
+
+                    child->ignoreAnchorPointForPosition(false);
+                    child->setPosition(in->getContentSize() / 2.f);
+                    child->setAnchorPoint(ccp(0.5f, 0.5f));
+                }
+                else {
+                    in->setContentSize(minSize);
                 }
             }
 
@@ -63,11 +72,14 @@ namespace ui {
         bool autoFocus = false;
 
         cocos2d::CCNode* construct() const {
-            auto node = geode::TextInput::create(100, this->placeholder, this->font);
+            auto wrapper = cocos2d::CCNode::create();
 
-            utils::applyID(this, node);
+            auto node = geode::TextInput::create(100, this->placeholder, this->font);
+            wrapper->addChild(node);
+
+            utils::applyID(this, wrapper);
             utils::applyController(this, node);
-            node->setLayout(impl::TextInputLayout::create());
+            wrapper->setLayout(impl::TextInputLayout::create());
 
             if (this->label.has_value()) {
                 node->setLabel(this->label.value());
@@ -129,7 +141,8 @@ namespace ui {
             //     node->focus();
             // }
 
-            return node;
+            delete this;
+            return wrapper;
         }
     };
 }
